@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Scratch Games</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DynaPuff", sans-serif;
+            background: #171923;
+        }
+
+        .image-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            height: 70px;
+            padding: 0 50px;
+            background: rgb(133, 92, 214);
+        }
+
+        .image {
+            display: block;
+            height: 40px;
+            transition: transform 0.2s;
+        }
+
+        .image:hover {
+            cursor: pointer;
+            transform: scale(1.1);
+        }
+
+        .message {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: white;
+            font-weight: bold;
+            text-decoration: underline;
+            white-space: nowrap;
+        }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px white;
+        }
+
+        .username {
+            margin: 0;
+        }
+
+        .username a {
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .username a:hover {
+            text-decoration: underline;
+        }
+
+        .tool-tip {
+            position: relative;
+        }
+
+        .tool-tip-text {
+            position: absolute;
+            bottom: -37px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #252938;
+            color: white;
+            font-size: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.1s;
+            z-index: 10;
+        }
+
+        .tool-tip:hover .tool-tip-text {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .explore-bar {
+            background: rgb(105, 70, 170);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .explore-bar h1 {
+            font-size: 20px;
+            color: white;
+            font-weight: bold;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .game-display {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .game1 {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            padding: 20px;
+            border-radius: 20px;
+            background: #252938;
+            transition: background 0.2s;
+        }
+
+        .game1:hover {
+            background: #303649;
+        }
+
+        .image1 {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .game1-description {
+            flex: 1;
+            font-size: 17px;
+            line-height: 1.7;
+            text-align: left;
+            max-width: 650px;
+            margin: 0;
+        }
+
+        .game1-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            align-items: flex-start;
+            color: white;
+        }
+
+        .play-button1 {
+            display: inline-block;
+            border: 1px solid rgb(212, 92, 6);
+            border-radius: 50px;
+            padding: 9px 15px;
+            margin-right: 8px;
+            background: white;
+            color: rgb(212, 92, 6);
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .play-button1:hover {
+            background: rgb(212, 92, 6);
+            color: white;
+        }
+
+        .play-button1:active {
+            opacity: 0.7;
+        }
+
+        .game1-stats {
+            margin: 15px 0;
+        }
+
+        @media (max-width: 600px) {
+            .image-bar {
+                padding: 0 15px;
+            }
+
+            .message {
+                display: none;
+            }
+
+            .profile-container {
+                gap: 6px;
+            }
+
+            .username {
+                font-size: 12px;
+            }
+
+            .profile-image {
+                width: 32px;
+                height: 32px;
+            }
+
+            .game1 {
+                flex-direction: column;
+            }
+
+            .image1 {
+                width: 100%;
+                height: auto;
+            }
+
+            .game1-info {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="image-bar">
+
+            <a href="https://scratch.mit.edu/" target="_blank"
+               rel="noopener noreferrer" class="tool-tip">
+                <img class="image"
+                     src="https://scratch.mit.edu/images/logo_sm.png"
+                     alt="Scratch Logo">
+                <span class="tool-tip-text">Visit Scratch</span>
+            </a>
+
+            <p class="message">My Scratch Games!</p>
+
+            <div class="profile-container">
+
+                <p class="username tool-tip">
+                    <a href="https://scratch.mit.edu/users/Dragon_God-2/"
+                       target="_blank" rel="noopener noreferrer">
+                        Dragon_God-2
+                    </a>
+                    <span class="tool-tip-text">Visit My Scratch Profile</span>
+                </p>
+
+                <a href="https://scratch.mit.edu/users/Dragon_God-2/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="tool-tip">
+                    <img class="profile-image"
+                         src="https://cdn2.scratch.mit.edu/get_image/user/91148803_60x60.png"
+                         alt="Dragon_God-2 Profile Picture">
+                    <span class="tool-tip-text">View Profile Picture</span>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="explore-bar">
+            <h1>Explore My Games!</h1>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-display">
+
+            <!-- Drift -->
+            <div class="game1">
+                <img class="image1"
+                     src="https://cdn2.scratch.mit.edu/get_image/project/1182059811_144x108.png"
+                     alt="Drift">
+
+                <div class="game1-info">
+                    <p class="game1-description">
+                        Drift is an exciting dodging game for PC and mobile!
+                        Dodge traffic, avoid obstacles, collect coins, and
+                        unlock new vehicles!
+                    </p>
+
+                    <p class="game1-stats">
+                        16k+ views | 400+ loves | 400+ favorites
+                    </p>
+
+                    <a class="play-button1"
+                       href="https://scratch.mit.edu/projects/1182059811/"
+                       target="_blank" rel="noopener noreferrer">
+                        Play Game
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slimer Red -->
+            <div class="game1">
+                <img class="image1"
+                     src="https://cdn2.scratch.mit.edu/get_image/project/737620451_144x108.png"
+                     alt="Slimer Red v.4.0">
+
+                <div class="game1-info">
+                    <p class="game1-description">
+                        Play as a little red character! Collect coins, buy
+                        different weapons, and defeat slime monsters!
+                    </p>
+
+                    <p class="game1-stats">
+                        700+ views | 50+ loves | 40+ favorites
+                    </p>
+
+                    <a class="play-button1"
+                       href="https://scratch.mit.edu/projects/737620451/"
+                       target="_blank" rel="noopener noreferrer">
+                        Play Game
+                    </a>
+                </div>
+            </div>
+
+            <!-- Snake -->
+            <div class="game1">
+                <img class="image1"
+                     src="https://cdn2.scratch.mit.edu/get_image/project/1198862451_144x108.png"
+                     alt="Snake">
+
+                <div class="game1-info">
+                    <p class="game1-description">
+                       Play the classic Snake game! Collect food to grow longer, 
+                       avoid crashing into walls or yourself, 
+                       and try to get the highest score possible!
+                    </p>
+
+                    <p class="game1-stats">
+                        500+ views | 40+ loves | 40+ favorites
+                    </p>
+
+                    <a class="play-button1"
+                       href="https://scratch.mit.edu/projects/1198862451/"
+                       target="_blank" rel="noopener noreferrer">
+                        Play Game
+                    </a>
+                </div>
+            </div>
+
+             <!-- Duel -->
+            <div class="game1">
+                <img class="image1"
+                     src="https://cdn2.scratch.mit.edu/get_image/project/1072769106_144x108.png"
+                     alt="Duel">
+
+                <div class="game1-info">
+                    <p class="game1-description">
+                        Duel is a fun battle game! Collect coins to buy new skins, 
+                        then use your blaster to defeat three different monsters, 
+                        each with more health than the last!
+                    </p>
+
+                    <p class="game1-stats">
+                        400+ views | 70+ loves | 60+ favorites
+                    </p>
+
+                    <a class="play-button1"
+                       href="https://scratch.mit.edu/projects/1072769106/"
+                       target="_blank" rel="noopener noreferrer">
+                        Play Game
+                    </a>
+                </div>
+            </div>
+
+             <!-- Asteroid SHoot -->
+            <div class="game1">
+                <img class="image1"
+                     src="https://cdn2.scratch.mit.edu/get_image/project/903866649_144x108.png"
+                     alt="Asteroid Shoot">
+
+                <div class="game1-info">
+                    <p class="game1-description">
+                        Pilot a spaceship and shoot asteroids coming from every direction! 
+                        Watch out as they split into smaller asteroids when destroyed, 
+                        survive as long as possible, and try to get the highest score!
+                    </p>
+
+                    <p class="game1-stats">
+                        200+ views | 10+ loves | 10+ favorites
+                    </p>
+
+                    <a class="play-button1"
+                       href="https://scratch.mit.edu/projects/903866649/"
+                       target="_blank" rel="noopener noreferrer">
+                        Play Game
+                    </a>
+                </div>
+            </div>
+
+            <!-- Color Swap -->
+            <div class="game1">
+                <img class="image1"
+                     src="https://cdn2.scratch.mit.edu/get_image/project/1192231624_144x108.png"
+                     alt="Color Swap">
+
+                <div class="game1-info">
+                    <p class="game1-description">
+                        Control two balls and dodge the falling balls!
+                        Choose your difficulty, avoid getting hit, and see
+                        how long you can survive!
+                    </p>
+
+                    <p class="game1-stats">
+                        150+ views | 10+ loves | 10+ favorites
+                    </p>
+
+                    <a class="play-button1"
+                       href="https://scratch.mit.edu/projects/1192231624/"
+                       target="_blank" rel="noopener noreferrer">
+                        Play Game
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
